@@ -10,6 +10,7 @@ _THOUSANDS = re.compile(r"(?<![\d,.])\d{1,3}(?:,\d{3}){2,}(?![\d,])")
 
 def _clean(heard):
     """A recogniser may write 2,345,678 with English thousands commas: two or more groups cannot be a decimal."""
+    heard = re.sub(r"\bполутор[аы]\b|\bполтор[аы]\b", "1,5", heard, flags=re.I)   # a correct reading of 1,5
     return _THOUSANDS.sub(lambda m: m.group(0).replace(",", ""), heard)
 
 

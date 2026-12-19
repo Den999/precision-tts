@@ -85,16 +85,28 @@ The recogniser never gets the expected text as a hint, so it cannot "hear" what 
 
 Some readings are chosen because they can be verified. «0,025» is read as «ноль запятая ноль два пять»: three recognisers heard «ноль целых двадцать пять тысячных» as 0,0025, 0,0025 and 0,25.
 
-## One measurement of ChatGPT "Read aloud"
+## How cloud voices do on the same phrases
 
-19 Dec 2026, one run: ChatGPT (web, default voice) was asked to repeat the same 30 phrases verbatim, digits kept as digits (the answer matched the source 30 of 30 lines), then its own Read aloud audio was checked the same way.
+19 Dec 2026, one run each, the engine gets the text with digits, same automatic judge:
 
-- 23 of 30 passed the automatic value check.
-- 1 of the 7 flagged was read correctly («менее полутора миллиардов»): the checker does not know «полутора» yet.
-- 2 are disputed, because recognisers are weak exactly there (a phone number with many zeros, «0,025»).
-- 4 look like real misreadings, each heard the same way by two Whisper models: «17 849,35 €» as 17 849 350 euros, «999 999 999 999» with one group of thousands missing, «22 книги» as 23, «6,022 × 10²³» as «6,22 на 10 … 23».
+| Voice | Passed the value check |
+|---|---|
+| Qwen3-TTS 1.7B local, raw | 17 / 30 |
+| ChatGPT "Read aloud" (web, default voice) | 23 / 30 |
+| ElevenLabs v4 (via fal.ai) | 26 / 30 |
+| Gemini 3.8 Flash TTS (via fal.ai) | 26 / 30 |
+| xAI TTS v1 (via fal.ai) | 26 / 30 |
+| This pipeline on local Qwen3-TTS | 30 / 30 |
 
-So it is clearly better than a raw local model and still not exact. Treat this as a single data point: one run, one voice, automatic judges, nobody has verified it by ear at scale. Nothing here was measured on the OpenAI API voices.
+Read these as a lower bound for the cloud voices, not a ranking. The judge is weak on a few phrases («0,025», a phone number full of zeros, «17:45:08» written back as 17.45.08, twelve nines in a row), so some of the misses are the recogniser's. Misses that look real, because the heard number is a different plain number:
+
+- ChatGPT: «17 849,35 €» heard as 17 849 350 euros, «22 книги» as 23 (two Whisper models agree).
+- ChatGPT and Gemini: «6,022 × 10²³» heard as 6,22; ElevenLabs as 6,0022.
+- xAI: «1 500 руб.» heard as 5000 rubles.
+
+Nobody has verified these by ear at scale, and nothing was measured on the OpenAI API voices. Raw results: [bench/vendors/](bench/vendors/). Reproduce the fal.ai part with `FAL_KEY=... python bench/vendors/run_fal.py out/vendors` (a few cents).
+
+The point is not that one vendor is worse. A voice that reads digits by itself gives you no way to know which sentence went wrong; a value check does.
 
 ## What already exists
 
@@ -113,7 +125,7 @@ What I did not find elsewhere in one open tool: Russian case and gender from con
 - The judge is one recogniser. It can be wrong in both directions, and an ASR round trip can hide errors that depend on context.
 - The check covers numbers, not stress, names or intonation.
 - Case is guessed from the preposition and the next noun (pymorphy3). Rare constructions will be wrong; the words are still a valid number, only the grammar suffers.
-- «полтора», Roman numerals and long alphanumeric codes are not handled yet.
+- «полтора» in the source text, Roman numerals and long alphanumeric codes are not handled yet.
 - About 1.5x the audio length in compute on an M-series Mac for the neural voice plus the check.
 
 ## For voice teams

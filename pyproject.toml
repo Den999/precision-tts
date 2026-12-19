@@ -1,11 +1,11 @@
 [project]
 name = "precision-tts"
-version = "0.1.0"
-description = "Russian text-to-speech that gets numbers right: rules write the words, a neural voice speaks, a recogniser checks the values."
+version = "0.2.0"
+description = "Local TTS that re-listens to every number it says: rules write the words, a neural voice speaks, a recogniser checks the values."
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.9"
-dependencies = ["pymorphy3"]
+dependencies = ["num2words", "pymorphy3"]
 
 [project.optional-dependencies]
 mlx = ["mlx-audio"]
@@ -14,4 +14,4 @@ mlx = ["mlx-audio"]
 precision-tts = "precision_tts.cli:main"
 
 [tool.setuptools]
-packages = ["precision_tts"]
+packages = ["precision_tts", "precision_tts.lang"]

@@ -3,7 +3,7 @@
 Voice (env PTTS_TTS):
   mlx   local neural voice through mlx-audio (Apple Silicon). PTTS_MODEL = HF repo or local folder,
         optional PTTS_REF_AUDIO + PTTS_REF_TEXT to clone a reference voice.
-  say   the built-in macOS voice (no install, good for a first run): PTTS_SAY_VOICE, default Milena.
+  say   the built-in macOS voice (no install, good for a first run): PTTS_SAY_VOICE, default by language.
   http  any server with POST {text, lang, out} -> wav file: PTTS_TTS_URL.
   cmd   any command line TTS: PTTS_TTS_CMD with {text} and {out}, e.g. 'piper -m ru.onnx -f {out} <<< {text}'.
 Default: http if PTTS_TTS_URL is set, else mlx if mlx-audio is installed, else say.
@@ -54,7 +54,8 @@ def _tts_mlx(text, wav, lang):
 
 def _tts_say(text, wav, lang):
     aiff = wav[:-4] + ".aiff"
-    subprocess.run(["say", "-v", os.environ.get("PTTS_SAY_VOICE", "Milena"), "-o", aiff, text], check=True)
+    from .lang import get
+    subprocess.run(["say", "-v", os.environ.get("PTTS_SAY_VOICE") or get(lang).say_voice, "-o", aiff, text], check=True)
     subprocess.run([FFMPEG, "-y", "-loglevel", "error", "-i", aiff, "-ar", "24000", "-ac", "1", wav], check=True)
     os.remove(aiff)
 

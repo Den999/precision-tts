@@ -1,0 +1,1279 @@
+[
+ {
+  "src": "The company made $2,345,678 in 2025.",
+  "spoken": "The company made two million three hundred forty-five thousand six hundred seventy-eight dollars in two thousand twenty-five.",
+  "lang": "en",
+  "raw": {
+   "heard": "The company made $2,345,678 in 2025.",
+   "verdict": "exact",
+   "expected": [
+    "2345678",
+    "2025"
+   ],
+   "got": [
+    "2345678",
+    "2025"
+   ]
+  },
+  "pipeline": {
+   "src": "The company made $2,345,678 in 2025.",
+   "spoken": "The company made two million three hundred forty-five thousand six hundred seventy-eight dollars in two thousand twenty-five.",
+   "numbers": [
+    "$2,345,678",
+    "2025"
+   ],
+   "attempts": [
+    {
+     "how": "normal",
+     "text": "The company made two million three hundred forty-five thousand six hundred seventy-eight dollars in two thousand twenty-five.",
+     "heard": "The company made $2,345,678 in 2025",
+     "verdict": "exact",
+     "expected": [
+      "2345678",
+      "2025"
+     ],
+     "got": [
+      "2345678",
+      "2025"
+     ],
+     "tts_s": 2.7,
+     "asr_s": 1.7
+    }
+   ],
+   "status": "verified",
+   "wav": "out/bench_en/c01_p_a1.wav"
+  }
+ },
+ {
+  "src": "The invoice for €17,849.35 has been paid.",
+  "spoken": "The invoice for seventeen thousand eight hundred forty-nine euros and thirty-five cents has been paid.",
+  "lang": "en",
+  "raw": {
+   "heard": "The invoice for 17,849 euros and 35 cents has been paid.",
+   "verdict": "exact",
+   "expected": [
+    "17849",
+    "35"
+   ],
+   "got": [
+    "17849",
+    "35"
+   ]
+  },
+  "pipeline": {
+   "src": "The invoice for €17,849.35 has been paid.",
+   "spoken": "The invoice for seventeen thousand eight hundred forty-nine euros and thirty-five cents has been paid.",
+   "numbers": [
+    "€17,849.35"
+   ],
+   "attempts": [
+    {
+     "how": "normal",
+     "text": "The invoice for seventeen thousand eight hundred forty-nine euros and thirty-five cents has been paid.",
+     "heard": "The invoice for €17,849.35 has been paid.",
+     "verdict": "exact",
+     "expected": [
+      "17849",
+      "35"
+     ],
+     "got": [
+      "17849",
+      "35"
+     ],
+     "tts_s": 2.9,
+     "asr_s": 1.7
+    }
+   ],
+   "status": "verified",
+   "wav": "out/bench_en/c02_p_a1.wav"
+  }
+ },
+ {
+  "src": "The meeting is on 2027-03-04 at 17:45.",
+  "spoken": "The meeting is on March four, two thousand twenty-seven at seventeen forty-five.",
+  "lang": "en",
+  "raw": {
+   "heard": "The meeting is on 2027-03-04 at 17:45.",
+   "verdict": "exact",
+   "expected": [
+    "M3",
+    "4",
+    "2027",
+    "17",
+    "45"
+   ],
+   "got": [
+    "M3",
+    "4",
+    "2027",
+    "17",
+    "45"
+   ]
+  },
+  "pipeline": {
+   "src": "The meeting is on 2027-03-04 at 17:45.",
+   "spoken": "The meeting is on March four, two thousand twenty-seven at seventeen forty-five.",
+   "numbers": [
+    "2027-03-04",
+    "17:45"
+   ],
+   "attempts": [
+    {
+     "how": "normal",
+     "text": "The meeting is on March four, two thousand twenty-seven at seventeen forty-five.",
+     "heard": "The meeting is on March 4, 2027 at 1745.",
+     "verdict": "same digits",
+     "expected": [
+      "M3",
+      "4",
+      "2027",
+      "17",
+      "45"
+     ],
+     "got": [
+      "M3",
+      "4",
+      "2027",
+      "1745"
+     ],
+     "tts_s": 2.1,
+     "asr_s": 1.6
+    }
+   ],
+   "status": "verified",
+   "wav": "out/bench_en/c03_p_a1.wav"
+  }
+ },
+ {
+  "src": "Profit fell by −12.75% over the quarter.",
+  "spoken": "Profit fell by minus twelve point seven five percent over the quarter.",
+  "lang": "en",
+  "raw": {
+   "heard": "Profit fell by -12.75% over the quarter.",
+   "verdict": "exact",
+   "expected": [
+    "-",
+    "12.75"
+   ],
+   "got": [
+    "-",
+    "12.75"
+   ]
+  },
+  "pipeline": {
+   "src": "Profit fell by −12.75% over the quarter.",
+   "spoken": "Profit fell by minus twelve point seven five percent over the quarter.",
+   "numbers": [
+    "12.75%"
+   ],
+   "attempts": [
+    {
+     "how": "normal",
+     "text": "Profit fell by minus twelve point seven five percent over the quarter.",
+     "heard": "profit fell by -12.75% over the quarter.",
+     "verdict": "exact",
+     "expected": [
+      "-",
+      "12.75"
+     ],
+     "got": [
+      "-",
+      "12.75"
+     ],
+     "tts_s": 1.7,
+     "asr_s": 1.6
+    }
+   ],
+   "status": "verified",
+   "wav": "out/bench_en/c04_p_a1.wav"
+  }
+ },
+ {
+  "src": "Call the number +34 600 000 001.",
+  "spoken": "Call the number plus three four six zero zero zero zero zero zero zero one.",
+  "lang": "en",
+  "raw": {
+   "heard": "Call the number +34-60001",
+   "verdict": "MISMATCH",
+   "expected": [
+    "3",
+    "4",
+    "6",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "0",
+    "1"
+   ],
+   "got": [
+    "3",
+    "4",
+    "6",
+    "0",
+    "0",
+    "0",
+    "1"
+   ]
+  },
+  "pipeline": {
+   "src": "Call the number +34 600 000 001.",
+   "spoken": "Call the number plus three four six zero zero zero zero zero zero zero one.",
+   "numbers": [
+    "+34 600 000 001"
+   ],
+   "attempts": [
+    {
+     "how": "normal",
+     "text": "Call the number plus three four six zero zero zero zero zero zero zero one.",
+     "heard": "Call the number plus 346-0000001.",
+     "verdict": "MISMATCH",
+     "expected": [
+      "3",
+      "4",
+      "6",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1"
+     ],
+     "got": [
+      "346",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1"
+     ],
+     "tts_s": 4.3,
+     "asr_s": 1.1
+    },
+    {
+     "how": "again",
+     "text": "Call the number plus three four six zero zero zero zero zero zero zero one.",
+     "heard": "call the number plus 346-0000001",
+     "verdict": "MISMATCH",
+     "expected": [
+      "3",
+      "4",
+      "6",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1"
+     ],
+     "got": [
+      "346",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1"
+     ],
+     "tts_s": 2.6,
+     "asr_s": 1.7
+    },
+    {
+     "how": "careful",
+     "text": "Call the number plus three four six zero zero zero zero zero zero zero one.",
+     "heard": "Call the number plus 346-0-0-0-0-0-0-0-1.",
+     "verdict": "same digits",
+     "expected": [
+      "3",
+      "4",
+      "6",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1"
+     ],
+     "got": [
+      "346",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "1"
+     ],
+     "tts_s": 3.6,
+     "asr_s": 1.7
+    }
+   ],
+   "status": "verified after careful",
+   "wav": "out/bench_en/c05_p_a3.wav"
+  }
+ },
+ {
+  "src": "The recording started at 17:45:08.",
+  "spoken": "The recording started at seventeen forty-five oh eight.",
+  "lang": "en",
+  "raw": {
+   "heard": "The recording started at 17:45:08.",
+   "verdict": "exact",
+   "expected": [
+    "17",
+    "45",
+    "0",
+    "8"
+   ],
+   "got": [
+    "17",
+    "45",
+    "0",
+    "8"
+   ]
+  },
+  "pipeline": {
+   "src": "The recording started at 17:45:08.",
+   "spoken": "The recording started at seventeen forty-five oh eight.",
+   "numbers": [
+    "17:45:08"
+   ],
+   "attempts": [
+    {
+     "how": "normal",
+     "text": "The recording started at seventeen forty-five oh eight.",
+     "heard": "The recording started at 17.45.08.",
+     "verdict": "same digits",
+     "expected": [
+      "17",
+      "45",
+      "0",
+      "8"
+     ],
+     "got": [
+      "17",
+      "45.08"
+     ],
+     "tts_s": 1.4,
+     "asr_s": 1.6
+    }
+   ],
+   "status": "verified",
+   "wav": "out/bench_en/c06_p_a1.wav"
+  }
+ },
+ {
+  "src": "The dose is 0.025 mg per day.",
+  "spoken": "The dose is zero point zero two five milligrams per day.",
+  "lang": "en",
+  "raw": {
+   "heard": "The dose is 0.025 mg per day.",
+   "verdict": "exact",
+   "expected": [
+    "0.025"
+   ],
+   "got": [
+    "0.025"
+   ]
+  },
+  "pipeline": {
+   "src": "The dose is 0.025 mg per day.",
+   "spoken": "The dose is zero point zero two five milligrams per day.",
+   "numbers": [
+    "0.025 mg"
+   ],
+   "attempts": [
+    {
+     "how": "normal",
+     "text": "The dose is zero point zero two five milligrams per day.",
+     "heard": "The dose is 0.025 milligrams per day.",
+     "verdict": "exact",
+     "expected": [
+      "0.025"
+     ],
+     "got": [
+      "0.025"
+     ],
+     "tts_s": 1.7,
+     "asr_s": 1.6
+    }
+   ],
+   "status": "verified",
+   "wav": "out/bench_en/c07_p_a1.wav"
+  }
+ },
+ {
+  "src": "The batch number is 00084721.",
+  "spoken": "The batch number is zero zero zero eight four seven two one.",
+  "lang": "en",
+  "raw": {
+   "heard": "The batch number is 00084721.",
+   "verdict": "exact",
+   "expected": [
+    "0",
+    "0",
+    "0",
+    "8",
+    "4",
+    "7",
+    "2",
+    "1"
+   ],
+   "got": [
+    "0",
+    "0",
+    "0",
+    "8",
+    "4",
+    "7",
+    "2",
+    "1"
+   ]
+  },
+  "pipeline": {
+   "src": "The batch number is 00084721.",
+   "spoken": "The batch number is zero zero zero eight four seven two one.",
+   "numbers": [
+    "00084721"
+   ],
+   "attempts": [
+    {
+     "how": "normal",
+     "text": "The batch number is zero zero zero eight four seven two one.",
+     "heard": "The batch number is 00084721.",
+     "verdict": "exact",
+     "expected": [
+      "0",
+      "0",
+      "0",
+      "8",
+      "4",
+      "7",
+      "2",
+      "1"
+     ],
+     "got": [
+      "0",
+      "0",
+      "0",
+      "8",
+      "4",
+      "7",
+      "2",
+      "1"
+     ],
+     "tts_s": 1.9,
+     "asr_s": 1.6
+    }
+   ],
+   "status": "verified",
+   "wav": "out/bench_en/c08_p_a1.wav"
+  }
+ },
+ {
+  "src": "Revenue reached 999,999,999,999 dollars.",
+  "spoken": "Revenue reached nine hundred ninety-nine billion nine hundred ninety-nine million nine hundred ninety-nine thousand nine hundred ninety-nine dollars.",
+  "lang": "en",
+  "raw": {
+   "heard": "Revenue reached 999,099 secles $999,999",
+   "verdict": "MISMATCH",
+   "expected": [
+    "999999999999"
+   ],
+   "got": [
+    "999099",
+    "999999"
+   ]
+  },
+  "pipeline": {
+   "src": "Revenue reached 999,999,999,999 dollars.",
+   "spoken": "Revenue reached nine hundred ninety-nine billion nine hundred ninety-nine million nine hundred ninety-nine thousand nine hundred ninety-nine dollars.",
+   "numbers": [
+    "999,999,999,999"
+   ],
+   "attempts": [
+    {
+     "how": "normal",
+     "text": "Revenue reached nine hundred ninety-nine billion nine hundred ninety-nine million nine hundred ninety-nine thousand nine hundred ninety-nine dollars.",
+     "heard": "Revenue reached $999,999,999,999.",
+     "verdict": "exact",
+     "expected": [
+      "999999999999"
+     ],
+     "got": [
+      "999999999999"
+     ],
+     "tts_s": 3.8,
+     "asr_s": 1.7
+    }
+   ],
+   "status": "verified",
+   "wav": "out/bench_en/c09_p_a1.wav"
+  }
+ },
+ {
+  "src": "More than 237,000 people came.",
+  "spoken": "More than two hundred thirty-seven thousand people came.",
+  "lang": "en",
+  "raw": {
+   "heard": "more than 237,000 people came.",
+   "verdict": "exact",
+   "expected": [
+    "237000"
+   ],
+   "got": [
+    "237000"
+   ]
+  },
+  "pipeline": {
+   "src": "More than 237,000 people came.",
+   "spoken": "More than two hundred thirty-seven thousand people came.",
+   "numbers": [
+    "237,000"
+   ],
+   "attempts": [
+    {
+     "how": "normal",
+     "text": "More than two hundred thirty-seven thousand people came.",
+     "heard": "More than 237,000 people came.",
+     "verdict": "exact",
+     "expected": [
+      "237000"
+     ],
+     "got": [
+      "237000"
+     ],
+     "tts_s": 1.6,
+     "asr_s": 1.6
+    }
+   ],
+   "status": "verified",
+   "wav": "out/bench_en/c10_p_a1.wav"
+  }
+ },
+ {
+  "src": "The report is due by January 1, 2027.",
+  "spoken": "The report is due by January one, two thousand twenty-seven.",
+  "lang": "en",
+  "raw": {
+   "heard": "The report is due by January 1, 2027.",
+   "verdict": "exact",
+   "expected": [
+    "M1",
+    "1",
+    "2027"
+   ],
+   "got": [
+    "M1",
+    "1",
+    "2027"
+   ]
+  },
+  "pipeline": {
+   "src": "The report is due by January 1, 2027.",
+   "spoken": "The report is due by January one, two thousand twenty-seven.",
+   "numbers": [
+    "1",
+    "2027"
+   ],
+   "attempts": [
+    {
+     "how": "normal",
+     "text": "The report is due by January one, two thousand twenty-seven.",
+     "heard": "The report is due by January 1, 2027.",
+     "verdict": "exact",
+     "expected": [
+      "M1",
+      "1",
+      "2027"
+     ],
+     "got": [
+      "M1",
+      "1",
+      "2027"
+     ],
+     "tts_s": 1.9,
+     "asr_s": 1.1
+    }
+   ],
+   "status": "verified",
+   "wav": "out/bench_en/c11_p_a1.wav"
+  }
+ },
+ {
+  "src": "In 1991 they bought 22 books and 5 kg of flour.",
+  "spoken": "In one thousand nine hundred ninety-one they bought twenty-two books and five kilograms of flour.",
+  "lang": "en",
+  "raw": {
+   "heard": "In 1991 they bought 22 books and 5 kilograms of flour.",
+   "verdict": "exact",
+   "expected": [
+    "1991",
+    "22",
+    "5"
+   ],
+   "got": [
+    "1991",
+    "22",
+    "5"
+   ]
+  },
+  "pipeline": {
+   "src": "In 1991 they bought 22 books and 5 kg of flour.",
+   "spoken": "In one thousand nine hundred ninety-one they bought twenty-two books and five kilograms of flour.",
+   "numbers": [
+    "1991",
+    "22",
+    "5 kg"
+   ],
+   "attempts": [
+    {
+     "how": "normal",
+     "text": "In one thousand nine hundred ninety-one they bought twenty-two books and five kilograms of flour.",
+     "heard": "In 1991, they bought 22 books and 5 kilograms of flour.",
+     "verdict": "exact",
+     "expected": [
+      "1991",
+      "22",
+      "5"
+     ],
+     "got": [
+      "1991",
+      "22",
+      "5"
+     ],
+     "tts_s": 2.4,
+     "asr_s": 1.6
+    }
+   ],
+   "status": "verified",
+   "wav": "out/bench_en/c12_p_a1.wav"
+  }
+ },
+ {
+  "src": "The budget grew to $2.5M.",
+  "spoken": "The budget grew to two point five million dollars.",
+  "lang": "en",
+  "raw": {
+   "heard": "the budget grew to $2.5 million.",
+   "verdict": "exact",
+   "expected": [
+    "2.5",
+    "1000000"
+   ],
+   "got": [
+    "2.5",
+    "1000000"
+   ]
+  },
+  "pipeline": {
+   "src": "The budget grew to $2.5M.",
+   "spoken": "The budget grew to two point five million dollars.",
+   "numbers": [
+    "$2.5M"
+   ],
+   "attempts": [
+    {
+     "how": "normal",
+     "text": "The budget grew to two point five million dollars.",
+     "heard": "The budget grew to $2.5 million.",
+     "verdict": "exact",
+     "expected": [
+      "2.5",
+      "1000000"
+     ],
+     "got": [
+      "2.5",
+      "1000000"
+     ],
+     "tts_s": 1.5,
+     "asr_s": 1.6
+    }
+   ],
+   "status": "verified",
+   "wav": "out/bench_en/c13_p_a1.wav"
+  }
+ },
+ {
+  "src": "The discount of 10-15% is valid until December 31.",
+  "spoken": "The discount of ten to fifteen percent is valid until December thirty-one.",
+  "lang": "en",
+  "raw": {
+   "heard": "The discount of 10-15% is valid until December 31st.",
+   "verdict": "exact",
+   "expected": [
+    "10",
+    "15",
+    "M12",
+    "31"
+   ],
+   "got": [
+    "10",
+    "15",
+    "M12",
+    "31"
+   ]
+  },
+  "pipeline": {
+   "src": "The discount of 10-15% is valid until December 31.",
+   "spoken": "The discount of ten to fifteen percent is valid until December thirty-one.",
+   "numbers": [
+    "10-15%",
+    "31"
+   ],
+   "attempts": [
+    {
+     "how": "normal",
+     "text": "The discount of ten to fifteen percent is valid until December thirty-one.",
+     "heard": "The discount of 10% to 15% is valid until December 31st.",
+     "verdict": "exact",
+     "expected": [
+      "10",
+      "15",
+      "M12",
+      "31"
+     ],
+     "got": [
+      "10",
+      "15",
+      "M12",
+      "31"
+     ],
+     "tts_s": 2.3,
+     "asr_s": 1.6
+    }
+   ],
+   "status": "verified",
+   "wav": "out/bench_en/c14_p_a1.wav"
+  }
+ },
+ {
+  "src": "The temperature dropped to −3 °C.",
+  "spoken": "The temperature dropped to minus three degrees Celsius.",
+  "lang": "en",
+  "raw": {
+   "heard": "The temperature dropped to minus three degrees Celsius.",
+   "verdict": "exact",
+   "expected": [
+    "-",
+    "3"
+   ],
+   "got": [
+    "-",
+    "3"
+   ]
+  },
+  "pipeline": {
+   "src": "The temperature dropped to −3 °C.",
+   "spoken": "The temperature dropped to minus three degrees Celsius.",
+   "numbers": [
+    "3 °C"
+   ],
+   "attempts": [
+    {
+     "how": "normal",
+     "text": "The temperature dropped to minus three degrees Celsius.",
+     "heard": "The temperature dropped to minus three degrees Celsius.",
+     "verdict": "exact",
+     "expected": [
+      "-",
+      "3"
+     ],
+     "got": [
+      "-",
+      "3"
+     ],
+     "tts_s": 1.7,
+     "asr_s": 1.6
+    }
+   ],
+   "status": "verified",
+   "wav": "out/bench_en/c15_p_a1.wav"
+  }
+ },
+ {
+  "src": "He ran 42.195 km in 2 h 5 min.",
+  "spoken": "He ran forty-two point one nine five kilometres in two hours five minutes.",
+  "lang": "en",
+  "raw": {
+   "heard": "He ran 42.195 kilometers in two hours five minutes.",
+   "verdict": "exact",
+   "expected": [
+    "42.195",
+    "2",
+    "5"
+   ],
+   "got": [
+    "42.195",
+    "2",
+    "5"
+   ]
+  },
+  "pipeline": {
+   "src": "He ran 42.195 km in 2 h 5 min.",
+   "spoken": "He ran forty-two point one nine five kilometres in two hours five minutes.",
+   "numbers": [
+    "42.195 km",
+    "2 h",
+    "5 min"
+   ],
+   "attempts": [
+    {
+     "how": "normal",
+     "text": "He ran forty-two point one nine five kilometres in two hours five minutes.",
+     "heard": "He ran 42.195 kilometers in two hours, five minutes.",
+     "verdict": "exact",
+     "expected": [
+      "42.195",
+      "2",
+      "5"
+     ],
+     "got": [
+      "42.195",
+      "2",
+      "5"
+     ],
+     "tts_s": 2.1,
+     "asr_s": 1.6
+    }
+   ],
+   "status": "verified",
+   "wav": "out/bench_en/c16_p_a1.wav"
+  }
+ },
+ {
+  "src": "It happened on the 3rd floor of the 21st building.",
+  "spoken": "It happened on the third floor of the twenty-first building.",
+  "lang": "en",
+  "raw": {
+   "heard": "It happened on the third floor of the 21st building.",
+   "verdict": "exact",
+   "expected": [
+    "3",
+    "21"
+   ],
+   "got": [
+    "3",
+    "21"
+   ]
+  },
+  "pipeline": {
+   "src": "It happened on the 3rd floor of the 21st building.",
+   "spoken": "It happened on the third floor of the twenty-first building.",
+   "numbers": [
+    "3rd",
+    "21st"
+   ],
+   "attempts": [
+    {
+     "how": "normal",
+     "text": "It happened on the third floor of the twenty-first building.",
+     "heard": "It happened on the third floor of the 21st building.",
+     "verdict": "exact",
+     "expected": [
+      "3",
+      "21"
+     ],
+     "got": [
+      "3",
+      "21"
+     ],
+     "tts_s": 1.2,
+     "asr_s": 1.6
+    }
+   ],
+   "status": "verified",
+   "wav": "out/bench_en/c17_p_a1.wav"
+  }
+ },
+ {
+  "src": "Version 2.10.3 was released on May 5.",
+  "spoken": "Version two point ten point three was released on May five.",
+  "lang": "en",
+  "raw": {
+   "heard": "Version 2.10.3 was released on May 5.",
+   "verdict": "exact",
+   "expected": [
+    "2",
+    "10.3",
+    "M5",
+    "5"
+   ],
+   "got": [
+    "2",
+    "10.3",
+    "M5",
+    "5"
+   ]
+  },
+  "pipeline": {
+   "src": "Version 2.10.3 was released on May 5.",
+   "spoken": "Version two point ten point three was released on May five.",
+   "numbers": [
+    "2.10.3",
+    "5"
+   ],
+   "attempts": [
+    {
+     "how": "normal",
+     "text": "Version two point ten point three was released on May five.",
+     "heard": "Version 2.10.3 was released on May 5th.",
+     "verdict": "exact",
+     "expected": [
+      "2",
+      "10.3",
+      "M5",
+      "5"
+     ],
+     "got": [
+      "2",
+      "10.3",
+      "M5",
+      "5"
+     ],
+     "tts_s": 1.7,
+     "asr_s": 1.6
+    }
+   ],
+   "status": "verified",
+   "wav": "out/bench_en/c18_p_a1.wav"
+  }
+ },
+ {
+  "src": "Order 1045 for $1,500 was delivered.",
+  "spoken": "Order one thousand forty-five for one thousand five hundred dollars was delivered.",
+  "lang": "en",
+  "raw": {
+   "heard": "Order 1-0-4-5 for $1,500 was delivered.",
+   "verdict": "same digits",
+   "expected": [
+    "1045",
+    "1500"
+   ],
+   "got": [
+    "1",
+    "0",
+    "4",
+    "5",
+    "1500"
+   ]
+  },
+  "pipeline": {
+   "src": "Order 1045 for $1,500 was delivered.",
+   "spoken": "Order one thousand forty-five for one thousand five hundred dollars was delivered.",
+   "numbers": [
+    "1045",
+    "$1,500"
+   ],
+   "attempts": [
+    {
+     "how": "normal",
+     "text": "Order one thousand forty-five for one thousand five hundred dollars was delivered.",
+     "heard": "Order 1045 for $1,500 was delivered.",
+     "verdict": "exact",
+     "expected": [
+      "1045",
+      "1500"
+     ],
+     "got": [
+      "1045",
+      "1500"
+     ],
+     "tts_s": 2.6,
+     "asr_s": 1.6
+    }
+   ],
+   "status": "verified",
+   "wav": "out/bench_en/c19_p_a1.wav"
+  }
+ },
+ {
+  "src": "The price is $1,001, not $2,000.",
+  "spoken": "The price is one thousand one dollars, not two thousand dollars.",
+  "lang": "en",
+  "raw": {
+   "heard": "The price is $1,001, not $2,000.",
+   "verdict": "exact",
+   "expected": [
+    "1001",
+    "2000"
+   ],
+   "got": [
+    "1001",
+    "2000"
+   ]
+  },
+  "pipeline": {
+   "src": "The price is $1,001, not $2,000.",
+   "spoken": "The price is one thousand one dollars, not two thousand dollars.",
+   "numbers": [
+    "$1,001",
+    "$2,000"
+   ],
+   "attempts": [
+    {
+     "how": "normal",
+     "text": "The price is one thousand one dollars, not two thousand dollars.",
+     "heard": "The price is $1,001, not $2,000.",
+     "verdict": "exact",
+     "expected": [
+      "1001",
+      "2000"
+     ],
+     "got": [
+      "1001",
+      "2000"
+     ],
+     "tts_s": 2.0,
+     "asr_s": 1.6
+    }
+   ],
+   "status": "verified",
+   "wav": "out/bench_en/c20_p_a1.wav"
+  }
+ },
+ {
+  "src": "Less than 1.5 billion tons remain.",
+  "spoken": "Less than one point five billion tons remain.",
+  "lang": "en",
+  "raw": {
+   "heard": "Less than 1.5 billion tonnes remain.",
+   "verdict": "exact",
+   "expected": [
+    "1.5",
+    "1000000000"
+   ],
+   "got": [
+    "1.5",
+    "1000000000"
+   ]
+  },
+  "pipeline": {
+   "src": "Less than 1.5 billion tons remain.",
+   "spoken": "Less than one point five billion tons remain.",
+   "numbers": [
+    "1.5"
+   ],
+   "attempts": [
+    {
+     "how": "normal",
+     "text": "Less than one point five billion tons remain.",
+     "heard": "Less than 1.5 billion tons remain.",
+     "verdict": "exact",
+     "expected": [
+      "1.5",
+      "1000000000"
+     ],
+     "got": [
+      "1.5",
+      "1000000000"
+     ],
+     "tts_s": 1.5,
+     "asr_s": 1.6
+    }
+   ],
+   "status": "verified",
+   "wav": "out/bench_en/c21_p_a1.wav"
+  }
+ },
+ {
+  "src": "Speed 120 km/h, consumption 6.5 l.",
+  "spoken": "Speed one hundred twenty kilometres per hour, consumption six point five litres.",
+  "lang": "en",
+  "raw": {
+   "heard": "speed 120 kilometers per hour consumption 6.5 liters",
+   "verdict": "exact",
+   "expected": [
+    "120",
+    "6.5"
+   ],
+   "got": [
+    "120",
+    "6.5"
+   ]
+  },
+  "pipeline": {
+   "src": "Speed 120 km/h, consumption 6.5 l.",
+   "spoken": "Speed one hundred twenty kilometres per hour, consumption six point five litres.",
+   "numbers": [
+    "120 km/h",
+    "6.5 l"
+   ],
+   "attempts": [
+    {
+     "how": "normal",
+     "text": "Speed one hundred twenty kilometres per hour, consumption six point five litres.",
+     "heard": "Speed 120 km per hour. Consumption 6.5 litres.",
+     "verdict": "exact",
+     "expected": [
+      "120",
+      "6.5"
+     ],
+     "got": [
+      "120",
+      "6.5"
+     ],
+     "tts_s": 2.2,
+     "asr_s": 1.6
+    }
+   ],
+   "status": "verified",
+   "wav": "out/bench_en/c22_p_a1.wav"
+  }
+ },
+ {
+  "src": "Only 3 out of 100 results were worse.",
+  "spoken": "Only three out of one hundred results were worse.",
+  "lang": "en",
+  "raw": {
+   "heard": "Only 3 out of 100 results were worse.",
+   "verdict": "exact",
+   "expected": [
+    "3",
+    "100"
+   ],
+   "got": [
+    "3",
+    "100"
+   ]
+  },
+  "pipeline": {
+   "src": "Only 3 out of 100 results were worse.",
+   "spoken": "Only three out of one hundred results were worse.",
+   "numbers": [
+    "3",
+    "100"
+   ],
+   "attempts": [
+    {
+     "how": "normal",
+     "text": "Only three out of one hundred results were worse.",
+     "heard": "Only three out of 100 results were worse.",
+     "verdict": "exact",
+     "expected": [
+      "3",
+      "100"
+     ],
+     "got": [
+      "3",
+      "100"
+     ],
+     "tts_s": 1.3,
+     "asr_s": 1.1
+    }
+   ],
+   "status": "verified",
+   "wav": "out/bench_en/c23_p_a1.wav"
+  }
+ },
+ {
+  "src": "The loan is £12,400.50 at 4.75% for 15 years.",
+  "spoken": "The loan is twelve thousand four hundred pounds and fifty pence at four point seven five percent for fifteen years.",
+  "lang": "en",
+  "raw": {
+   "heard": "The loan is £12,450 at 4.75% for 15 years.",
+   "verdict": "MISMATCH",
+   "expected": [
+    "12400",
+    "50",
+    "4.75",
+    "15"
+   ],
+   "got": [
+    "12450",
+    "4.75",
+    "15"
+   ]
+  },
+  "pipeline": {
+   "src": "The loan is £12,400.50 at 4.75% for 15 years.",
+   "spoken": "The loan is twelve thousand four hundred pounds and fifty pence at four point seven five percent for fifteen years.",
+   "numbers": [
+    "£12,400.50",
+    "4.75%",
+    "15"
+   ],
+   "attempts": [
+    {
+     "how": "normal",
+     "text": "The loan is twelve thousand four hundred pounds and fifty pence at four point seven five percent for fifteen years.",
+     "heard": "The loan is 12,400 pounds and 50 pence at 4.75% for 15 years.",
+     "verdict": "exact",
+     "expected": [
+      "12400",
+      "50",
+      "4.75",
+      "15"
+     ],
+     "got": [
+      "12400",
+      "50",
+      "4.75",
+      "15"
+     ],
+     "tts_s": 2.9,
+     "asr_s": 1.6
+    }
+   ],
+   "status": "verified",
+   "wav": "out/bench_en/c24_p_a1.wav"
+  }
+ },
+ {
+  "src": "She scored 98.6 points out of 100.",
+  "spoken": "She scored ninety-eight point six points out of one hundred.",
+  "lang": "en",
+  "raw": {
+   "heard": "She scored 98.6 points out of 100.",
+   "verdict": "exact",
+   "expected": [
+    "98.6",
+    "100"
+   ],
+   "got": [
+    "98.6",
+    "100"
+   ]
+  },
+  "pipeline": {
+   "src": "She scored 98.6 points out of 100.",
+   "spoken": "She scored ninety-eight point six points out of one hundred.",
+   "numbers": [
+    "98.6",
+    "100"
+   ],
+   "attempts": [
+    {
+     "how": "normal",
+     "text": "She scored ninety-eight point six points out of one hundred.",
+     "heard": "she scored ninety eight point six points out of one hundred",
+     "verdict": "exact",
+     "expected": [
+      "98.6",
+      "100"
+     ],
+     "got": [
+      "98.6",
+      "100"
+     ],
+     "tts_s": 1.5,
+     "asr_s": 1.6
+    }
+   ],
+   "status": "verified",
+   "wav": "out/bench_en/c25_p_a1.wav"
+  }
+ }
+]

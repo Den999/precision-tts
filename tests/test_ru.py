@@ -2,8 +2,8 @@
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 import random
-from precision_tts.ru_numbers import CASES, cardinal, ordinal, decimal, values
-from precision_tts.normalize import normalize
+from precision_tts.lang.ru_numbers import CASES, cardinal, ordinal, decimal, values
+from precision_tts.lang.ru_rules import normalize
 
 random.seed(7)
 n = bad = 0

@@ -1,0 +1,17 @@
+[project]
+name = "precision-tts"
+version = "0.1.0"
+description = "Russian text-to-speech that gets numbers right: rules write the words, a neural voice speaks, a recogniser checks the values."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+dependencies = ["pymorphy3"]
+
+[project.optional-dependencies]
+mlx = ["mlx-audio"]
+
+[project.scripts]
+precision-tts = "precision_tts.cli:main"
+
+[tool.setuptools]
+packages = ["precision_tts"]
